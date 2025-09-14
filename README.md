@@ -9,7 +9,7 @@
 ✍️  
 Example (replace with your actual steps)  
 - `npm install`  
-- `npm start`
+- `npm run dev`
 
 ## 🔗 Deployed Web URL or APK file
 ✍️ [Paste your link here]
