@@ -1,7 +1,6 @@
 import { useState, useEffect} from 'react';
 import Button from '../components/Button';
 import TaskCard from '../components/TaskCard';
-import { SampleDataLoader } from '../components/SampleDataLoader';
 import { useTaskStore } from '../store/taskStore';
 import { useTaskContext } from '../context/TaskContext';
 import { filterTasks, sortTasks } from '../utils/taskUtils';
@@ -240,9 +239,6 @@ const ListView = () => {
                 >
                   Create Your First Task
                 </Button>
-                <div className="mt-8">
-                  <SampleDataLoader />
-                </div>
               </>
             )}
           </div>
