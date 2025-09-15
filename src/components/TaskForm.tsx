@@ -48,12 +48,13 @@ const TaskForm = ({
   );
   const [priority, setPriority] = useState(initialData?.priority || 'medium');
   const [status, setStatus] = useState(initialData?.status || 'pending');
-  const [category, setCategory] = useState(initialData?.category || 'Study');
-  const [estimatedTime, setEstimatedTime] = useState(initialData?.estimatedTime?.toString() || '60');
-  const [customCategory, setCustomCategory] = useState('');
-  const [errors, setErrors] = useState<Record<string, string>>({});
   
-  // Calculate minDate for date picker (today)
+  // Kiểm tra xem category của task có trong danh sách có sẵn không
+  const isCustomCategory = initialData?.category && !categoryOptions.includes(initialData.category);
+  const [category, setCategory] = useState(isCustomCategory ? 'Other' : (initialData?.category || 'Study'));
+  const [estimatedTime, setEstimatedTime] = useState(initialData?.estimatedTime?.toString() || '60');
+  const [customCategory, setCustomCategory] = useState(isCustomCategory ? initialData?.category || '' : '');
+  const [errors, setErrors] = useState<Record<string, string>>({});   // Calculate minDate for date picker (today)
   const minDate = dayjs().format('YYYY-MM-DDTHH:mm');
   
   // Validation
